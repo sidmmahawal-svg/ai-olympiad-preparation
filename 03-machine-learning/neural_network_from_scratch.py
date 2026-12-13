@@ -1,4 +1,3 @@
-
 import numpy as np
 
 
@@ -34,53 +33,51 @@ def loss(predictions, targets):
     return np.mean((predictions - targets)**2)
 
 
-# 6. Testing a single neuron
+def main():
+    # 6. Testing a single neuron
 
-inputs = np.array([2, 3])
-weights = np.array([1, 2])
-bias = -4
+    inputs = np.array([2, 3])
+    weights = np.array([1, 2])
+    bias = -4
 
-print("Neuron output:", neuron(inputs, weights, bias))
-
-
-# 7. Training data
-
-inputs = np.array([1, 2, 3, 4, 5])
-targets = np.array([2, 4, 6, 8, 10])
-
-weight = 0.5
-bias = 0.0
-learning_rate = 0.01
+    print("Neuron output:", neuron(inputs, weights, bias))
 
 
-# 8. Training using gradient descent
+    # 7. Training data
 
-for epoch in range(100):
+    inputs = np.array([1, 2, 3, 4, 5])
+    targets = np.array([2, 4, 6, 8, 10])
 
-    # Generate predictions
+    weight = 0.5
+    bias = 0.0
+    learning_rate = 0.01
+
+
+    # 8. Training using gradient descent
+
+    for epoch in range(100):
+
+        # Generate predictions
+        predictions = weight * inputs + bias
+
+        # Calculate the gradient
+        weight_gradient = np.mean(
+            2 * (predictions - targets) * inputs
+        )
+
+        # Update the weight
+        weight = weight - learning_rate * weight_gradient
+
+
+    # 9. Final results
+
     predictions = weight * inputs + bias
 
-    # Calculate loss
-    error = loss(predictions, targets)
-
-    # Calculate the gradient
-    weight_gradient = np.mean(
-        2 * (predictions - targets) * inputs
-    )
-
-    # Update the weight
-    weight = weight - learning_rate * weight_gradient
+    print("Final weight:", weight)
+    print("Final loss:", loss(predictions, targets))
+    print("Final predictions:", predictions)
+    print("Targets:", targets)
 
 
-# 9. Final results
-
-predictions = weight * inputs + bias
-
-print("Final weight:", weight)
-print("Final loss:", loss(predictions, targets))
-print("Final predictions:", predictions)
-print("Targets:", targets)
-
-
-#10.Implemeting gradient descent 
-
+if __name__ == "__main__":
+    main()

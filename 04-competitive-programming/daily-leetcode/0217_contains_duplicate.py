@@ -1,6 +1,5 @@
-numbers = {1,2,3}
 class Solution:
-    def containsDuplicate(self, nums: List[int]) -> bool:
+    def containsDuplicate(self, nums: list[int]) -> bool:
         seen = set()
 
         for num in nums:
