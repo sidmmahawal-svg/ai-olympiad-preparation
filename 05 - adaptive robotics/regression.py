@@ -51,6 +51,7 @@ def train_multiple_regression(speed, power, terrain):
 
 
 def predicted_power_terrain(velocity, surface, coefficients, baseline, terrain_order):
+    reading = [1, velocity]
     if surface != baseline and surface not in terrain_order:
         raise ValueError("Unknown terrain")
     
