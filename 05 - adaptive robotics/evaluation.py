@@ -1,5 +1,8 @@
 import numpy as np
+from knn import predict_terrain
 from data import speed, power, terrain, X_terrain
+from regression import train_regression, predicted_power
+
 
 
 terrain_types = np.unique(terrain)
@@ -19,8 +22,47 @@ for index in range(len(terrain)):
         train_indices.append(index)
 
 
+X_train = X_terrain[train_indices]
+terrain_train = terrain[train_indices]
+
+X_test = X_terrain[test_indices]
+terrain_test = terrain[test_indices]
+
+
+# Going through each test reading and getting KNN to predict the terrain
+# Checking it against the actual terrain and counting how many it gets right
+correct = 0
+for i in range(len(X_test)):
+    prediction = predict_terrain(X_test[i], 3, X_train, terrain_train)
+    if prediction == terrain_test[i]:
+        correct += 1
+
+
+accuracy = correct*100 / len(X_test)
+print(f"KNN accuracy: {accuracy:.2f}%")
+
+
+
+
+
+
+
 
 print(train_indices)
 print(test_indices)
 
         
+#Evaluating Model using Mean Squared Error
+
+speed_train = speed[train_indices]
+speed_test = speed[test_indices]
+power_train = power[train_indices]
+power_test = power[test_indices]
+
+# Testing it on speeds it hasn't seen yet otherwise we are just letting the bloke mark his own exam
+
+slope, intercept = train_regression(speed_train, power_train)
+power_predictions = predicted_power(speed_test, slope, intercept)
+mse = np.mean((power_predictions - power_test)**2)
+
+
