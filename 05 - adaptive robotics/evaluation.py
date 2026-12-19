@@ -2,6 +2,8 @@ import numpy as np
 from knn import predict_terrain
 from data import speed, power, terrain, X_terrain
 from regression import train_regression, predicted_power
+from regression import train_multiple_regression, predicted_power_terrain
+
 
 
 
@@ -64,5 +66,16 @@ power_test = power[test_indices]
 slope, intercept = train_regression(speed_train, power_train)
 power_predictions = predicted_power(speed_test, slope, intercept)
 mse = np.mean((power_predictions - power_test)**2)
+print("Simple regression MSE:", mse)
+
+
+coefficients, baseline, terrain_order = train_multiple_regression(speed_train, power_train, terrain_train)
+
+adaptive_mse = np.mean((adaptive_predictions - power_test)**2)
+print("Adaptive MSE:", adaptive_mse)
+
+
+
+
 
 
