@@ -38,6 +38,4 @@ The NumPy demo learns the slope for data of the form `y = 2x` with a fixed zero 
 - [Official IOAI 2027 syllabus](https://ioai-official.org/wp-content/uploads/2026/11/IOAI_Syllabus.pdf)
 - [Official IAIO syllabus](https://iaio-official.org/wp-content/uploads/2026/11/iaio_syllabus.pdf)
 
-## AI assistance
 
-The exercises predate this AI-assisted maintenance pass. This pass updated the standalone type hint, documented the grid TODO, moved the NumPy demo behind a main guard, organised the directories, and added documentation and tests.
