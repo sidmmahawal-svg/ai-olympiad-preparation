@@ -3,6 +3,11 @@ from knn import predict_terrain
 from data import speed, power, terrain, X_terrain
 from regression import train_regression, predicted_power
 from regression import train_multiple_regression, predicted_power_terrain
+from logistic_regression import train_multiclass, predict_multiclass
+from lda import train_lda, predict_lda
+from qda import train_qda, predict_qda
+from naive_bayes import train_naive_bayes, predict_naive_bayes
+
 
 
 
@@ -101,6 +106,54 @@ for i in range(len(X_test)):
 pipeline_mse = np.mean((power_test - pipeline_predictions)**2)
 print("Pipeline MSE:", pipeline_mse)
 
+
+
+weights, intercepts, classes, losses = train_multiclass(X_train, terrain_train, 0.01, 1000)
+print("Initial multiclass loss:", losses[0])
+print("Final multiclass loss:", losses[-1])
+
+
+logistic_predictions = predict_multiclass(X_test, weights, intercepts, classes)
+print("Logistic predictions:", logistic_predictions)
+print("Actual terrain:", terrain_test)
+logistic_accuracy = np.sum(logistic_predictions == terrain_test) / len(logistic_predictions) * 100
+
+print(f"Logistic regression accuracy: {logistic_accuracy:.2f}%")
+
+
+means, priors, covariance, classes = train_lda(X_train, terrain_train)
+
+lda_predictions = predict_lda(X_test, means, priors, covariance, classes)
+
+print("LDA predictions:", lda_predictions)
+print("Actual terrain:", terrain_test)
+
+lda_accuracy = np.sum(lda_predictions == terrain_test) / len(lda_predictions) * 100
+
+print(f"LDA accuracy: {lda_accuracy:.2f}%")
+
+
+means, priors, covariance, classes = train_qda(X_train, terrain_train)
+
+qda_predictions = predict_qda(X_test, means, priors, covariance, classes)
+
+print("QDA predictions:", qda_predictions)
+print("Actual terrain:", terrain_test)
+
+qda_accuracy = np.sum(qda_predictions == terrain_test) / len(qda_predictions) * 100
+
+print(f"QDA accuracy: {qda_accuracy:.2f}%")
+
+means, priors, covariance, classes = train_naive_bayes(X_train, terrain_train)
+
+bayes_predictions = predict_naive_bayes(X_test, means, priors, covariance, classes)
+
+print("Naive Bayes predictions:", bayes_predictions)
+print("Actual terrain:", terrain_test)
+
+bayes_accuracy = np.sum(bayes_predictions == terrain_test) / len(bayes_predictions) * 100
+
+print(f"Naive Bayes accuracy: {bayes_accuracy:.2f}%")
 
 
 

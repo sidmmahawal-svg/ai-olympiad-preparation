@@ -93,3 +93,13 @@ def train_multiclass(X, y, learning_rate, epochs):
         intercepts = intercepts - learning_rate * intercept_gradient
 
     return weights, intercepts, classes, losses
+
+
+def predict_multiclass(X, weights, intercepts, classes):
+    z = X @ weights + intercepts
+    probabilities = softmax(z)
+    class_indices = np.argmax(probabilities, axis=1)
+    return classes[class_indices]
+    
+
+
