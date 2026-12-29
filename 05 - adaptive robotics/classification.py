@@ -1,6 +1,6 @@
 import numpy as np
 from data import X_terrain, terrain, speed, power
-from logistic_regression import train_logistic, predict_probability
+from models.logistic_regression import train_logistic, predict_probability
 
 
 

@@ -1,6 +1,6 @@
 import numpy as np
-from knn import predict_terrain
-from regression import predicted_power, train_regression, train_multiple_regression, predicted_power_terrain
+from models.knn import predict_terrain
+from models.regression import predicted_power, train_regression, train_multiple_regression, predicted_power_terrain
 from data import X_terrain, terrain, speed, power
 
 # Simulating incoming sensor measurements

@@ -1,12 +1,12 @@
 import numpy as np
-from knn import predict_terrain
+from models.knn import predict_terrain
 from data import speed, power, terrain, X_terrain
-from regression import train_regression, predicted_power
-from regression import train_multiple_regression, predicted_power_terrain
-from logistic_regression import train_multiclass, predict_multiclass
-from lda import train_lda, predict_lda
-from qda import train_qda, predict_qda
-from naive_bayes import train_naive_bayes, predict_naive_bayes
+from models.regression import train_regression, predicted_power
+from models.regression import train_multiple_regression, predicted_power_terrain
+from models.logistic_regression import train_multiclass, predict_multiclass
+from models.lda import train_lda, predict_lda
+from models.qda import train_qda, predict_qda
+from models.naive_bayes import train_naive_bayes, predict_naive_bayes
 
 
 
